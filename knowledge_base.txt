@@ -1,0 +1,11 @@
+[DOC-1: Caching & Redis]
+Redis is an in-memory key-value data store used to reduce database read latency. In high-traffic URL shorteners, caching hot short codes in Redis with a 24-hour TTL cuts average redirect latency from ~40ms to under 3ms. Use cache-aside (lazy loading) so misses fall back to PostgreSQL and populate Redis.
+
+[DOC-2: API Rate Limiting]
+Token Bucket and Sliding Window Log are standard algorithms for IP-based API rate limiting. Sliding Window prevents boundary bursts better than Fixed Window counters. When a client exceeds 100 requests per minute, return HTTP 429 Too Many Requests with a Retry-After header.
+
+[DOC-3: Vector Embeddings & RAG]
+Retrieval-Augmented Generation (RAG) grounds LLM responses in external documents. Text is split into overlapping chunks (typically 300-600 characters with 15-20% overlap) so sentences are not cut mid-thought. Cosine similarity ranks chunks against the query embedding. If top similarity falls below 0.45, the system should refuse to answer to prevent hallucinations.
+
+[DOC-4: CI/CD & Docker Best Practices]
+Multi-stage Docker builds keep production container images small by separating build dependencies from the runtime image. Always run automated unit tests (pytest or vitest) in GitHub Actions on every pull request before merging into main.
